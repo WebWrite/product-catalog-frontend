@@ -1,4 +1,5 @@
 import { Segmented } from "antd";
+import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { MdVerified, MdPersonOutline, MdStorefront } from "react-icons/md";
 import BuyerRegister from "../components/buyerRegister";
@@ -25,6 +26,14 @@ function Register() {
 
   return (
     <div className="theme-page relative min-h-screen overflow-x-hidden scrollbar-none bg-purple-50">
+      <Helmet>
+        <title>Create Account | Aura Store</title>
+        <meta
+          name="description"
+          content="Create an Aura Store account to shop or sell quality products from independent brands."
+        />
+        <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
       <Link
         to={"/"}
         className="fixed top-4 left-0 z-50 flex items-center gap-2 rounded-r-lg! bg-blue-600! p-2 text-white! shadow-lg! transition-colors! hover:bg-blue-700! sm:top-20 sm:-translate-y-1/2 sm:p-3"

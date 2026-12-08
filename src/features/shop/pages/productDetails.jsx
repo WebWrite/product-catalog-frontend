@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Button, message } from "antd";
@@ -164,6 +165,16 @@ function ProductDetail() {
   };
   return (
     <div className="min-h-screen bg-purple-50  font-sans">
+      <Helmet>
+        <title>{product.name} | Aura Store</title>
+        <meta
+          name="description"
+          content={(product.description || `Shop ${product.name} at Aura Store.`)
+            .replace(/<[^>]*>/g, " ")
+            .slice(0, 160)}
+        />
+        <meta property="og:title" content={`${product.name} | Aura Store`} />
+      </Helmet>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="relative aspect-square-4/5 overflow-hidden rounded-2xl bg-slate-100 lg:sticky lg:top-24 lg:self-start">

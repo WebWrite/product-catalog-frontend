@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import CartItem from "../../../shared/components/cartCard";
 import CustomTag from "../../../shared/components/customTag";
 import { BsPatchCheck } from "react-icons/bs";
@@ -349,6 +350,14 @@ function CartPage() {
   };
   return (
     <div className="font-sans min-h-screen p-3 sm:p-4 md:p-6 max-w-7xl mx-auto">
+      <Helmet>
+        <title>Your Cart | Aura Store</title>
+        <meta
+          name="description"
+          content="Review your Aura Store cart and proceed to checkout."
+        />
+        <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-2 mb-4 mt-2 sm:mt-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">

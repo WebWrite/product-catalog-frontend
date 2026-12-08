@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { App, Button, Input } from "antd";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -172,6 +173,14 @@ function Verification() {
 
   return (
     <div className="min-h-screen bg-linear-to-b from-purple-50 to-white">
+      <Helmet>
+        <title>Verify Account | Aura Store</title>
+        <meta
+          name="description"
+          content="Verify your Aura Store account to finish signing in or creating your account."
+        />
+        <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
       <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10 font-sans">
         <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl shadow-indigo-100 sm:p-8">
           <div className="flex justify-center">

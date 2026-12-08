@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Badge, Drawer, Pagination, Select } from "antd";
@@ -105,6 +106,13 @@ function ExplorePage() {
 
   return (
     <div className="mx-auto min-h-screen w-full max-w-7xl  p-3 sm:p-4 md:p-6">
+      <Helmet>
+        <title>Explore Products | Aura Store</title>
+        <meta
+          name="description"
+          content="Browse quality products from independent sellers at Aura Store."
+        />
+      </Helmet>
       <div className="mb-4 mt-2 flex flex-col gap-3 p-2 sm:mt-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="m-0 text-xl font-semibold text-black sm:text-2xl">

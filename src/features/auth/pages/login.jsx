@@ -1,4 +1,5 @@
 import { App, Button, Divider, Form, Input } from "antd";
+import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
@@ -165,6 +166,14 @@ function Login() {
 
   return (
     <div className="theme-page relative min-h-screen bg-purple-50">
+      <Helmet>
+        <title>Sign In | Aura Store</title>
+        <meta
+          name="description"
+          content="Sign in to your Aura Store account to manage orders and shop independent brands."
+        />
+        <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
       <div className="fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
         <ThemeToggle />
       </div>
