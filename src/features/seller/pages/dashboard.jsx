@@ -13,13 +13,23 @@ import {
   useSellerInventoryHealth,
   useSellerMonthlySales,
 } from "../hooks/useSellerDashboard";
-import { notification } from "antd";
+import { notification, Skeleton, Spin } from "antd";
 import DeferredRender from "../../../shared/components/deferredRender";
 
 const SellerSalesChart = lazy(() => import("../components/sellerSalesChart"));
 const PriorityQueueTable = lazy(
   () => import("../components/priorityQueueTable"),
 );
+
+function DashboardLoader({ className = "" }) {
+  return (
+    <div
+      className={`flex items-center justify-center rounded-2xl border border-slate-800 p-4 ${className}`}
+    >
+      <Spin size="large" />
+    </div>
+  );
+}
 
 function SellerDashboard() {
   const dashboardQuery = useSellerDashboard();
@@ -104,17 +114,10 @@ function SellerDashboard() {
         <DeferredRender
           rootMargin="0px"
           className="w-full min-w-0 lg:flex-[2]"
-          fallback={
-            <div
-              className="min-h-[360px] min-w-0 w-full rounded-2xl border border-slate-800 p-4"
-              aria-hidden="true"
-            />
-          }
+          fallback={<DashboardLoader className="min-h-[360px] w-full" />}
         >
           <Suspense
-            fallback={
-              <div className="min-h-[360px] min-w-0 w-full rounded-2xl border border-slate-800 p-4" />
-            }
+            fallback={<DashboardLoader className="min-h-[360px] w-full" />}
           >
             <div className="min-w-0 w-full">
               <SellerSalesChart
@@ -134,15 +137,16 @@ function SellerDashboard() {
       <DeferredRender
         rootMargin="-100px 0px"
         fallback={
-          <div
-            className="mt-2 min-h-[420px] rounded-2xl border border-slate-800"
-            aria-hidden="true"
-          />
+          <div className="mt-2 w-full rounded-2xl border border-slate-800 p-5">
+            <Skeleton active title paragraph={{ rows: 5 }} />
+          </div>
         }
       >
         <Suspense
           fallback={
-            <div className="mt-2 min-h-[420px] rounded-2xl border border-slate-800" />
+            <div className="mt-2 w-full rounded-2xl border border-slate-800 p-5">
+              <Skeleton active title paragraph={{ rows: 5 }} />
+            </div>
           }
         >
           <PriorityQueueTable />
